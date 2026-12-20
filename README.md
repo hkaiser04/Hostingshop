@@ -1,4 +1,4 @@
-# Northwire Hosting Shop
+# Domains4all.at Hosting Shop
 
 Verkauf von Webhosting (ISPConfig), virtuellen Servern (Proxmox), SIP-Trunks, Domains. PHP 8.1+, kein Framework, kein Composer. Zweisprachig (DE/EN), weitere Sprachen durch eine neue Datei in `lang/`.
 
@@ -100,3 +100,10 @@ app/Services/  Catalog, Cart, Orders, Notify, Provisioning/*, Registrar/*, Payme
 views/  lang/  config/  bin/ (install, cron, check-lang)
 ```
 `php bin/check-lang.php` prüft, ob alle Übersetzungen vollständig sind.
+
+## Designs (Admin → Einstellungen)
+The shop ships with three complete designs: **Rack** (default), **Konsole** (dark, with a server configurator on the home page) and **Farbflächen** (light, large colour fields).
+- Choose one under Admin → Einstellungen. It applies to the whole shop at once. "Vorschau ansehen" shows a design on the home page without saving (admins only).
+- The choice is stored in the new table `settings`. It is created automatically on the first save; `php bin/install.php` also creates it.
+- Files: `views/pages/home/{rack,konsole,farbflaechen}.php` (home layouts), `public/assets/css/design-*.css` (colours, fonts, header/footer/buttons for all pages), `public/assets/css/home.css` (shared home structure).
+- Only system fonts are used (no external requests, strict CSP).
