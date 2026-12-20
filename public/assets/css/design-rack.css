@@ -1,0 +1,25 @@
+/* Design: Rack. The shop's own look (petrol, yellow, rack units) extended to the home page. */
+.h-hero { background: var(--rack); color: var(--rack-ink); padding-block: clamp(44px, 7vw, 84px); }
+.h-hero h1 { color: #fff; }
+.h-hero .h-lead { color: #c9dadc; }
+.h-hero a:focus-visible, .h-hero input:focus-visible, .h-hero button:focus-visible { outline-color: var(--signal); }
+.h-tabs a { color: #c9dadc; }
+.h-tabs a[aria-current=true] { background: #fff; color: #0a2a30; }
+.h-field input { background: #fff; color: #10272b; border-color: transparent; }
+.h-hero .btn, .h-domainbar .btn { background: var(--signal); border-color: var(--signal); color: #1b1b00; }
+.h-hero .btn:hover { background: #ffd24f; border-color: #ffd24f; color: #1b1b00; }
+.h-tlds { color: #c9dadc; }
+.h-tlds b { color: var(--signal); }
+
+.h-tiles li { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--petrol); border-radius: 8px; transition: transform .15s; }
+.h-tiles li:hover { transform: translateY(-2px); }
+.h-meta { font-family: var(--mono); font-weight: 500; color: var(--petrol); }
+
+.h-plan.is-popular { border: 2px solid var(--petrol); box-shadow: 0 14px 34px rgba(15, 92, 102, .16); }
+.h-price .amount { color: var(--petrol); }
+.h-table { border-radius: 10px; overflow: hidden; }
+.h-table thead th { font-family: var(--mono); font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+.h-table tr.is-popular { background: rgba(245, 196, 0, .12); }
+.h-benefits li { padding-top: 14px; border-top: 3px solid var(--signal); }
+.h-cta { background: var(--petrol); color: var(--petrol-ink); }
+.h-cta .btn { background: var(--signal); border-color: var(--signal); color: #1b1b00; }

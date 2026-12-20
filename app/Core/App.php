@@ -102,6 +102,7 @@ final class App
         $r->get('/whois', [C\PublicController::class, 'whois']);
         $r->get('/transfer', [C\PublicController::class, 'transfer']);
         $r->get('/page/{slug}', [C\PublicController::class, 'page']);
+        $r->get('/api/catalog', [C\PublicController::class, 'catalog']);
         $r->get('/api/domain-check', [C\PublicController::class, 'domainCheck']);
 
         $r->get('/cart', [C\CartController::class, 'show']);
@@ -156,6 +157,8 @@ final class App
         $r->post('/admin/tlds', [C\AdminController::class, 'tldSave']);
         $r->get('/admin/users', [C\AdminController::class, 'users']);
         $r->post('/admin/users/{id}/reset2fa', [C\AdminController::class, 'reset2fa']);
+        $r->get('/admin/settings', [C\AdminController::class, 'settings']);
+        $r->post('/admin/settings', [C\AdminController::class, 'settingsSave']);
         $r->get('/admin/log', [C\AdminController::class, 'log']);
         return $r;
     }

@@ -1,0 +1,53 @@
+/* Design: Farbflaechen. Light, friendly, large colour fields. Applies to the whole shop. */
+html[data-design="farbflaechen"][lang] {
+  --ground: #fffdf8; --surface: #ffffff; --sunken: #f3efe3; --ink: #17172b; --muted: #5a5a73; --line: #e4dfd0;
+  --petrol: #2d4bff; --petrol-ink: #ffffff; --petrol-hover: #1f38d6; --signal: #ffd84a;
+  --rack: #17172b; --rack-ink: #e3e3f5; --focus: #2d4bff; --r: 14px;
+  --sans: "Bricolage Grotesque", "DM Sans", "Avenir Next", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --ok: #138a55; --warn: #b36b00; --bad: #c23b3b;
+  --sky: #cfe0ff; --mint: #c9f2dc; --sun: #ffd84a; --rose: #ffc9d6;
+  color-scheme: light;
+}
+html[data-design="farbflaechen"] .btn { border-radius: 999px; font-weight: 700; }
+html[data-design="farbflaechen"] .btn.ghost { border-color: var(--ink); color: var(--ink); }
+html[data-design="farbflaechen"] .btn.ghost:hover { background: var(--ink); color: #fff; }
+html[data-design="farbflaechen"] .site-header { background: var(--ground); }
+html[data-design="farbflaechen"] .lang { border-radius: 999px; border-color: var(--ink); }
+html[data-design="farbflaechen"] .brand svg rect { fill: #2d4bff; }
+html[data-design="farbflaechen"] .plan, html[data-design="farbflaechen"] .box, html[data-design="farbflaechen"] .tablewrap { border-radius: 20px; }
+html[data-design="farbflaechen"] .plan.featured { border-left-color: #2d4bff; }
+html[data-design="farbflaechen"] .site-footer { background: #17172b; border-radius: 28px 28px 0 0; }
+html[data-design="farbflaechen"] .tag { border-radius: 99px; color: #17172b; }
+
+.c-sky { background: var(--sky); } .c-mint { background: var(--mint); } .c-sun { background: var(--sun); } .c-rose { background: var(--rose); }
+.h-hero { margin: 0 max(8px, 1vw); padding-block: clamp(52px, 8vw, 100px); background: var(--petrol); color: #fff; border-radius: 28px; }
+.h-hero h1 { max-width: 14ch; font-size: clamp(2.4rem, 6vw, 4.6rem); letter-spacing: -.035em; line-height: 1.02; color: #fff; }
+.h-hero .h-lead { color: #e3e9ff; max-width: 50ch; font-size: 1.15rem; }
+.h-hero a:focus-visible, .h-hero input:focus-visible, .h-hero button:focus-visible { outline-color: var(--signal); }
+.h-hero .h-search { max-width: 700px; }
+.h-tabs a { color: #e3e9ff; }
+.h-tabs a[aria-current=true] { background: #fff; color: var(--petrol); }
+.h-hero .h-field { padding: 6px; background: #fff; border-radius: 999px; }
+.h-hero .h-field input { border: 0; background: transparent; color: var(--ink); padding-inline: 20px; }
+.h-hero .h-field input:focus-visible { outline: none; }
+.h-hero .h-field:focus-within { outline: 3px solid var(--signal); outline-offset: 2px; }
+.h-hero .btn { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+.h-tlds { color: #e3e9ff; } .h-tlds b { color: var(--signal); }
+
+.h-tiles li { border-radius: 24px; transition: transform .15s; }
+.h-tiles li:hover { transform: translateY(-4px); }
+.h-tiles a { min-height: 200px; padding: 26px; color: var(--ink); }
+.h-tiles p { color: var(--ink); opacity: .8; }
+.h-meta { align-self: flex-start; padding: 4px 14px; background: rgba(255, 255, 255, .65); border-radius: 999px; }
+.h-plan { border: 2px solid var(--ink); border-radius: 24px; }
+.h-plan.is-popular { background: var(--petrol); border-color: var(--petrol); color: #fff; }
+.h-plan.is-popular .h-desc, .h-plan.is-popular .h-price .h-unit, .h-plan.is-popular .h-specs dt { color: #e3e9ff; }
+.h-plan.is-popular .h-specs div { border-color: rgba(255, 255, 255, .3); }
+.h-plan.is-popular .btn { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+.h-badge { background: var(--signal); color: var(--ink); border-radius: 999px; }
+.h-toggle { border: 2px solid var(--ink); background: #fff; border-radius: 999px; }
+.h-toggle button { border-radius: 999px; } .h-toggle button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.h-panel { border-radius: 28px; color: var(--ink); } .h-panel .h-sub { color: var(--ink); opacity: .8; }
+.h-rows a { border-radius: 999px; } .h-rows a:hover { background: #fff; }
+.h-steps li { border-radius: 24px; color: var(--ink); }
+@media (max-width: 520px) { .h-rows a { border-radius: 20px; } }

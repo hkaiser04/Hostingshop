@@ -98,19 +98,58 @@ function cfg(string $key, mixed $default = null): mixed
 }
 
 /** Human readable spec rows for a product: [[label, value], ...] */
+function spec_val(string $key, mixed $v): string
+{
+    $v = (int)$v;
+    $dec = lang() === 'de' ? ',' : '.';
+    $gb = static fn(float $x): string => rtrim(rtrim(number_format($x, 1, $dec, ''), '0'), $dec);
+    return match ($key) {
+        'web_quota_mb' => $v >= 1000 ? $gb($v / 1000) . ' GB' : $v . ' MB',
+        'ram_mb' => $v >= 1024 ? $gb($v / 1024) . ' GB' : $v . ' MB',
+        'traffic_gb', 'disk_gb' => $v >= 1000 ? $gb($v / 1000) . ' TB' : $v . ' GB',
+        default => (string)$v,
+    };
+}
+
 function spec_list(array $specs): array
 {
     $out = [];
     foreach ($specs as $k => $v) {
-        $v = (int)$v;
-        $val = match ($k) {
-            'web_quota_mb', 'ram_mb' => $v >= 1000 ? rtrim(rtrim(number_format($v / 1000, 1, lang() === 'de' ? ',' : '.', ''), '0'), ',.') . ' GB' : $v . ' MB',
-            'traffic_gb', 'disk_gb' => $v . ' GB',
-            default => (string)$v,
-        };
-        $out[] = [t('spec.' . $k), $val];
+        $out[] = [t('spec.' . $k), spec_val((string)$k, $v)];
     }
     return $out;
+}
+
+/** Spec rows shown on home page plan cards (without FTP users). */
+function home_specs(array $p): array
+{
+    $s = \App\Services\Catalog::specs($p);
+    unset($s['ftp']);
+    return spec_list($s);
+}
+
+/** Biggest saving of yearly over monthly billing among the given products, in percent. */
+function yearly_saving(array $products): int
+{
+    $best = 0.0;
+    foreach ($products as $p) {
+        $m = (float)$p['price_monthly'] * 12;
+        if ($m > 0 && (float)$p['price_yearly'] > 0) {
+            $best = max($best, (1 - (float)$p['price_yearly'] / $m) * 100);
+        }
+    }
+    return (int)round($best);
+}
+
+/** The featured product of a list, else the middle one. */
+function featured_of(array $list): ?array
+{
+    foreach ($list as $p) {
+        if ((int)$p['featured'] === 1) {
+            return $p;
+        }
+    }
+    return $list[1] ?? ($list[0] ?? null);
 }
 
 /** Item title with a "Transfer" suffix for domain transfers (stored in the item config). */

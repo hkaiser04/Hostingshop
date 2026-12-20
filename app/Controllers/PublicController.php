@@ -19,6 +19,8 @@ final class PublicController extends Controller
             'from' => $from,
             'tlds' => array_slice(Catalog::tlds(), 0, 6),
             'allTlds' => Catalog::tlds(),
+            'products' => ['hosting' => Catalog::products('hosting'), 'vm' => Catalog::products('vm'), 'voip' => Catalog::products('voip')],
+            'os' => array_keys((array)\App\Core\Config::get('proxmox.templates', [])),
         ], t('home.title'));
     }
 
@@ -74,6 +76,30 @@ final class PublicController extends Controller
             'vms' => $domain ? Catalog::products('vm') : [],
             'host' => $domain ? (string)preg_replace('/[^a-z0-9-]/', '', strtolower(explode('.', $domain)[0])) : '',
         ], t('whois.title'));
+    }
+
+    /** GET /api/catalog – read-only product and TLD list for the WordPress theme (no customer data, no secrets) */
+    public function catalog(): void
+    {
+        $out = ['version' => 1, 'products' => [], 'tlds' => []];
+        foreach (Catalog::TYPES as $type) {
+            foreach (Catalog::products($type) as $p) {
+                $out['products'][] = [
+                    'type' => $type, 'slug' => $p['slug'],
+                    'name' => json_decode((string)$p['name'], true) ?: [],
+                    'description' => json_decode((string)$p['description'], true) ?: [],
+                    'features' => json_decode((string)$p['features'], true) ?: [],
+                    'specs' => Catalog::specs($p),
+                    'price_monthly' => (float)$p['price_monthly'], 'price_yearly' => (float)$p['price_yearly'],
+                    'setup_fee' => (float)$p['setup_fee'], 'featured' => (int)$p['featured'] === 1,
+                ];
+            }
+        }
+        foreach (Catalog::tlds() as $t) {
+            $out['tlds'][] = ['tld' => $t['tld'], 'register' => (float)$t['price_register'], 'renew' => (float)$t['price_renew'], 'transfer' => (float)$t['price_transfer']];
+        }
+        header('Access-Control-Allow-Origin: *');
+        $this->json($out);
     }
 
     /** GET /transfer?domain=example.at  – transfer form, with a quick check of the domain when it is given */

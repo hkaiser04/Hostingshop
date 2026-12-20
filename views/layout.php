@@ -1,6 +1,7 @@
 <?php
 /** @var string $content @var string $pageTitle @var ?array $user @var int $cartCount */
 use App\Core\{Config, I18n, Session};
+use App\Services\Settings;
 
 $app = (string)Config::get('app.name');
 $co = (array)Config::get('company', []);
@@ -8,8 +9,9 @@ $title = $pageTitle !== '' ? $pageTitle . ' · ' . $app : $app . ' · ' . t('sit
 $flashes = $_SESSION['flash'] ?? [];
 unset($_SESSION['flash']);
 $base = rtrim((string)Config::get('app.url'), '/');
+$design = Settings::design();
 ?><!doctype html>
-<html lang="<?= e(lang()) ?>">
+<html lang="<?= e(lang()) ?>" data-design="<?= e($design) ?>">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,6 +24,8 @@ $base = rtrim((string)Config::get('app.url'), '/');
 <?php endforeach; ?>
 <link rel="icon" href="<?= e(asset('favicon.svg')) ?>" type="image/svg+xml">
 <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
+<?php if (($GLOBALS['__path'] ?? '') === '/'): ?><link rel="stylesheet" href="<?= e(asset('css/home.css')) ?>">
+<?php endif; ?><link rel="stylesheet" href="<?= e(asset('css/design-' . $design . '.css')) ?>">
 </head>
 <body>
 <a class="skip" href="#main"><?= e(t('site.skip')) ?></a>

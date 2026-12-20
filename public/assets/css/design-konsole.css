@@ -1,0 +1,40 @@
+/* Design: Konsole. Dark, technical. Indigo with coral. Applies to the whole shop. */
+html[data-design="konsole"][lang] {
+  --ground: #12162a; --surface: #1b2040; --sunken: #0e1224; --ink: #e7e9f8; --muted: #b7bce6; --line: #2c3262;
+  --petrol: #8c9bff; --petrol-ink: #12162a; --petrol-hover: #a9b4ff; --signal: #ff7a5c;
+  --rack: #0a0d1c; --rack-ink: #e7e9f8; --focus: #8c9bff; --r: 8px;
+  --sans: "Plus Jakarta Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --ok: #6ee7a8; --warn: #ffb454; --bad: #ff7b7b;
+  color-scheme: dark;
+}
+html[data-design="konsole"] .btn { background: #ff7a5c; border-color: #ff7a5c; color: #1a0f0c; }
+html[data-design="konsole"] .btn:hover { background: #ff9178; border-color: #ff9178; color: #1a0f0c; }
+html[data-design="konsole"] .btn.ghost { background: transparent; border-color: #3a4180; color: var(--ink); }
+html[data-design="konsole"] .btn.ghost:hover { border-color: var(--petrol); color: var(--petrol); background: transparent; }
+html[data-design="konsole"] .brand svg rect { fill: #8c9bff; }
+html[data-design="konsole"] .site-header { background: var(--ground); }
+html[data-design="konsole"] .site-footer { background: #0a0d1c; border-top: 1px solid var(--line); }
+html[data-design="konsole"] .plan.featured { border-left-color: #ff7a5c; }
+html[data-design="konsole"] .tag { background: #ff7a5c; color: #1a0f0c; }
+html[data-design="konsole"] .unit { border-color: var(--line); }
+
+.h-hero { padding-block: clamp(44px, 7vw, 84px); background: radial-gradient(900px 420px at 85% 0, rgba(140, 155, 255, .16), transparent 70%); }
+.h-hero h1 { letter-spacing: -.03em; }
+.h-lead { color: var(--muted); }
+.h-plan { background: var(--surface); border-radius: 14px; }
+.h-plan.is-popular { border-color: var(--petrol); box-shadow: 0 0 0 1px var(--petrol), 0 18px 40px rgba(0, 0, 0, .35); }
+.h-badge { background: var(--petrol); color: #12162a; border-radius: 99px; }
+.h-specs { font-family: var(--mono); font-size: .86rem; }
+.h-specs div { border-bottom-style: solid; }
+.h-tabs a { color: var(--muted); }
+.h-tabs a[aria-current=true] { background: var(--line); color: #fff; }
+.h-field input { background: var(--ground); border-color: var(--line); }
+.h-field input:focus { border-color: var(--petrol); }
+.h-domainbar { background: var(--surface); border-block: 1px solid var(--line); }
+.h-tlds b { color: var(--petrol); }
+.h-benefits li { padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.h-alt { background: #0e1224; }
+.h-cfg { border-radius: 14px; }
+.h-cfg input.mono { background: var(--ground); }
+.h-cta { background: var(--surface); }

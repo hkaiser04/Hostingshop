@@ -109,4 +109,41 @@
     }
     if (e.target.closest('[data-print]')) { window.print(); }
   });
+  // ---- home page designs: yearly/monthly prices, domain search tabs, server configurator
+  document.querySelectorAll('[data-billing-root]').forEach(function (root) {
+    var toggle = $('[data-billing-toggle]', root);
+    if (!toggle) { return; }
+    toggle.hidden = false;
+    toggle.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-billing]');
+      if (!b) { return; }
+      var mode = b.getAttribute('data-billing');
+      toggle.querySelectorAll('[data-billing]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      root.querySelectorAll('.h-price[data-monthly]').forEach(function (p) {
+        $('.amount', p).textContent = p.getAttribute('data-' + mode);
+        $('.h-unit', p).textContent = p.getAttribute('data-unit-' + mode);
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-domain-search]').forEach(function (f) {
+    var field = $('input[type=text]', f);
+    f.querySelectorAll('.h-tabs a').forEach(function (tab) {
+      tab.addEventListener('click', function (e) {
+        e.preventDefault();
+        f.querySelectorAll('.h-tabs a').forEach(function (t) { if (t === tab) { t.setAttribute('aria-current', 'true'); } else { t.removeAttribute('aria-current'); } });
+        f.action = tab.getAttribute('data-target');
+        field.name = tab.getAttribute('data-param');
+        field.focus();
+      });
+    });
+  });
+
+  var cfg = $('[data-configurator]');
+  if (cfg) {
+    var shown = $('[data-cfg-price]', cfg);
+    cfg.addEventListener('change', function (e) {
+      if (e.target.name === 'product_id' && shown) { shown.textContent = e.target.getAttribute('data-price'); }
+    });
+  }
 })();

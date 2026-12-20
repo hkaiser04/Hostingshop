@@ -59,6 +59,9 @@ final class Schema
             "CREATE TABLE IF NOT EXISTS login_attempts (
                 id $ai, ip VARCHAR(45) NOT NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
             )$eng",
+            "CREATE TABLE IF NOT EXISTS settings (
+                k VARCHAR(64) NOT NULL PRIMARY KEY, v TEXT NULL
+            )$eng",
             "CREATE TABLE IF NOT EXISTS password_resets (
                 id $ai, user_id INT NOT NULL, token_hash CHAR(64) NOT NULL, expires_at DATETIME NOT NULL,
                 used_at DATETIME NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP

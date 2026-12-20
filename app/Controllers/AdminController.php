@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Core\{Controller, DB, I18n};
-use App\Services\{Catalog, Orders};
+use App\Services\{Catalog, Orders, Settings};
 use App\Services\Provisioning\Provisioning;
 
 final class AdminController extends Controller
@@ -165,6 +165,24 @@ final class AdminController extends Controller
         }
         flash('ok', t('admin.done'));
         redirect(url('admin/products'));
+    }
+
+    public function settings(): void
+    {
+        $this->page('admin/settings', ['design' => Settings::get('design', Settings::DEFAULT_DESIGN)], t('admin.settings'));
+    }
+
+    public function settingsSave(): void
+    {
+        $this->requireAdmin();
+        $design = $this->input('design');
+        if (!in_array($design, Settings::DESIGNS, true)) {
+            flash('error', t('admin.settings_invalid'));
+            redirect(url('admin/settings'));
+        }
+        Settings::set('design', $design);
+        flash('ok', t('admin.settings_saved'));
+        redirect(url('admin/settings'));
     }
 
     public function tlds(): void

@@ -1,4 +1,4 @@
-/* Northwire shop. Layout concept: products are racked units (horizontal strips with status LEDs), not card grids.
+/* Domains4all.at shop. Layout concept: products are racked units (horizontal strips with status LEDs), not card grids.
    Fast by design: one stylesheet, system fonts, no frameworks. */
 :root {
   --ground: #eef1f0;
@@ -264,3 +264,14 @@ body.invoice { background: #fff; color: #111; display: block; }
 .sheet .top { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 32px; }
 @media print { .noprint { display: none !important; } .sheet { border: 0; margin: 0; padding: 0; } body { background: #fff; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- admin settings: design picker */
+.design-picker { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.design-card { display: flex; flex-direction: column; gap: 6px; padding: 12px; margin: 0; font-weight: 400; background: var(--surface); border: 2px solid var(--line); border-radius: 10px; cursor: pointer; position: relative; }
+.design-card:hover { border-color: var(--muted); }
+.design-card:has(input:checked) { border-color: var(--petrol); box-shadow: 0 0 0 1px var(--petrol); }
+.design-card:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.design-card input { position: absolute; top: 20px; left: 20px; width: 20px; height: 20px; accent-color: var(--petrol); margin: 0; }
+.design-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 6px; background: var(--sunken); }
+.design-name { font-weight: 700; font-size: 1.05rem; }
+.design-card a { align-self: flex-start; }
